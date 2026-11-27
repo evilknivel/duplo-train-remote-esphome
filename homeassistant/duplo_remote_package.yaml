@@ -1,0 +1,210 @@
+# Home Assistant package for the ESPHome DUPLO train remote
+#
+# Installation (packages):
+#   configuration.yaml ->  homeassistant:
+#                            packages: !include_dir_named packages
+#   copy this file to  config/packages/duplo_remote_package.yaml  and restart Home Assistant.
+# Alternatively create the helper, script and automations in the UI and paste the parts
+# below in "Edit in YAML" mode.
+#
+# BEFORE USE - search & replace these placeholders with your own entities:
+#   media_player.your_speaker   speaker for announcements (Sonos announce mode recommended)
+#   light.your_light            colour light that follows the train colour (e.g. TV backlight)
+#   tts.home_assistant_cloud    your TTS engine (only needed if you don't use HA Cloud)
+# The remote's entity ids below assume the ESPHome device friendly name "Duplo Remote".
+# If Home Assistant gave them an area prefix (e.g. binary_sensor.living_room_duplo_remote_...),
+# adjust them as well.
+
+input_boolean:
+  duplo_light_takeover:
+    name: Duplo light takeover
+    icon: mdi:train-variant
+
+script:
+  duplo_announce:
+    alias: Duplo announcement
+    description: >-
+      Speaks a message as an announcement (music/TV is ducked and resumed) with a fixed
+      announcement volume, independent of the current speaker volume.
+    mode: parallel
+    fields:
+      message:
+        name: Message
+        required: true
+        selector:
+          text:
+    sequence:
+      - action: media_player.play_media
+        target:
+          entity_id: media_player.your_speaker
+        data:
+          announce: true
+          media_content_type: music
+          media_content_id: "media-source://tts/tts.home_assistant_cloud?message={{ message | urlencode }}"
+          extra:
+            volume: 25          # Sonos announcement volume 0-100
+
+automation:
+  # ---------------------------------------------------------------- announcement on connect
+  - id: duplo_remote_announce_connected
+    alias: "Duplo: announcement when connected"
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.duplo_remote_train_connected
+        from: ["off", "unknown"]
+        to: "on"
+    actions:
+      - action: script.duplo_announce
+        data:
+          message: "Duplo train control ready"
+
+  # ---------------------------------------------------------------- extra button 1: station announcements
+  - id: duplo_remote_extra_button_1
+    alias: "Duplo: extra button 1 (station announcement)"
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.duplo_remote_extra_button_1
+        from: "off"
+        to: "on"
+    actions:
+      - variables:
+          text: >-
+            {{ ['Next stop: playroom. Everybody out, please!',
+                'Please get on board and close the doors. The train is leaving!',
+                'Attention on platform one. A train is arriving.',
+                'The Duplo Express to Toytown is about to depart.',
+                'Next stop: kitchen. Exit on the right.',
+                'Please mind the gap.',
+                'Welcome on board the Duplo Express. Have a nice trip!'] | random }}
+      - action: script.duplo_announce
+        data:
+          message: "{{ text }}"
+
+  # ---------------------------------------------------------------- extra button 2: praise & fun
+  - id: duplo_remote_extra_button_2
+    alias: "Duplo: extra button 2 (praise)"
+    mode: single
+    triggers:
+      - trigger: state
+        entity_id: binary_sensor.duplo_remote_extra_button_2
+        from: "off"
+        to: "on"
+    actions:
+      - variables:
+          text: >-
+            {{ ['Well done, train driver!',
+                'Choo choo! Full steam ahead!',
+                'Great! You are the best train driver in the world!',
+                'This train deserves a golden star!',
+                'Wow, that was fast!',
+                'All passengers are happy. A big round of applause for the driver!',
+                'The train arrived right on time. Bravo!'] | random }}
+      - action: script.duplo_announce
+        data:
+          message: "{{ text }}"
+
+  # ---------------------------------------------------------------- light follows train colour
+  # Before the first colour change the light state is saved (scene snapshot). It is restored
+  # when the train colour is set to "Off", when the train disconnects, or when the remote
+  # has been unreachable for 30 s (unplugged).
+  - id: duplo_remote_light_follows_train
+    alias: "Duplo: light follows train colour"
+    mode: queued
+    max: 10
+    triggers:
+      - trigger: state
+        entity_id: select.duplo_remote_light
+        not_to: ["unavailable", "unknown"]
+        id: colour
+      - trigger: state
+        entity_id: binary_sensor.duplo_remote_train_connected
+        to: "off"
+        id: disconnected
+      - trigger: state
+        entity_id: binary_sensor.duplo_remote_train_connected
+        to: "unavailable"
+        for: { seconds: 30 }
+        id: disconnected
+    actions:
+      - variables:
+          colours:
+            White: [255, 255, 255]
+            Red: [255, 0, 0]
+            Green: [0, 255, 0]
+            Blue: [0, 0, 255]
+            Yellow: [255, 200, 0]
+            Orange: [255, 100, 0]
+            Pink: [255, 60, 150]
+            Purple: [140, 0, 255]
+            Cyan: [0, 255, 255]
+      - choose:
+          - alias: Disconnected / unplugged -> restore
+            conditions:
+              - condition: trigger
+                id: disconnected
+              - condition: state
+                entity_id: input_boolean.duplo_light_takeover
+                state: "on"
+            sequence: &restore
+              - action: scene.turn_on
+                target:
+                  entity_id: scene.duplo_light_before
+                continue_on_error: true
+              # Optional for gradient / dynamic lights (e.g. Hue gradient strips), which a
+              # snapshot cannot restore: activate your normal Hue scene if the light was on.
+              # - if:
+              #     - condition: state
+              #       entity_id: light.your_light
+              #       state: "on"
+              #   then:
+              #     - action: scene.turn_on
+              #       target:
+              #         entity_id: scene.your_normal_scene
+              - action: input_boolean.turn_off
+                target:
+                  entity_id: input_boolean.duplo_light_takeover
+          - alias: Train colour "Off" -> restore
+            conditions:
+              - condition: trigger
+                id: colour
+              - condition: state
+                entity_id: select.duplo_remote_light
+                state: "Off"
+              - condition: state
+                entity_id: input_boolean.duplo_light_takeover
+                state: "on"
+            sequence: *restore
+          - alias: Train colour -> light (save state once before)
+            conditions:
+              - condition: trigger
+                id: colour
+              - condition: state
+                entity_id: binary_sensor.duplo_remote_train_connected
+                state: "on"
+              - condition: not
+                conditions:
+                  - condition: state
+                    entity_id: select.duplo_remote_light
+                    state: "Off"
+            sequence:
+              - if:
+                  - condition: state
+                    entity_id: input_boolean.duplo_light_takeover
+                    state: "off"
+                then:
+                  - action: scene.create
+                    data:
+                      scene_id: duplo_light_before
+                      snapshot_entities:
+                        - light.your_light
+                  - action: input_boolean.turn_on
+                    target:
+                      entity_id: input_boolean.duplo_light_takeover
+              - action: light.turn_on
+                target:
+                  entity_id: light.your_light
+                data:
+                  rgb_color: "{{ colours[trigger.to_state.state] | default([255, 255, 255]) }}"
+                  brightness_pct: 100
