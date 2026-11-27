@@ -1,97 +1,18 @@
-# DUPLO Train Remote – ESP32-C6 · ESPHome · Home Assistant
+# STL files
 
-A 3D-printed remote control for the LEGO® DUPLO® app-controlled train (Powered Up "Train Base" hub),
-rebuilt around a **Seeed Studio XIAO ESP32-C6** and **ESPHome**, with optional **Home Assistant** integration.
-
-> 🇩🇪 Deutsche Kurzfassung: [README.de.md](README.de.md)
-
-<p align="center"><img src="images/remote.jpg" alt="Remote with six buttons and throttle lever" width="600"></p>
-
-## Features
-
-**Train control (works stand-alone – no Wi-Fi or Home Assistant needed)**
-- Connects to the train automatically via Bluetooth LE as soon as the train is switched on
-- Throttle lever (potentiometer): forward / stop zone in the centre / reverse, starting at 30 % (the train does not move below that)
-- Buttons: **horn**, **light** (cycles through the train's colours), **water refill** sound, **stop** (brakes with sound; the lever has to pass the centre before the train drives again)
-- Powered via USB-C (plug in = on) – no battery, no power switch
-
-**Home Assistant (optional)**
-- All functions as entities: speed slider, light colour select, sound buttons, connection status, train speed sensor
-- Two **extra buttons** on the remote that trigger Home Assistant automations
-- Included package ([`homeassistant/`](homeassistant/)):
-  - TTS announcement on a (Sonos) speaker when the remote connects
-  - Extra buttons play random train-themed announcements / praise
-  - A colour light (e.g. TV backlight) follows the train colour and is restored afterwards
-
-<p align="center"><img src="images/home-assistant-dashboard.jpg" alt="Home Assistant dashboard" width="280"></p>
-
-**Hardware changes compared to the original model**
-- XIAO ESP32-C6 cradle with USB-C pass-through instead of the ESP32 18650 board, power-switch hole closed
-- M3 heat-set inserts and M3 socket head screws everywhere (instead of M2), screws sunk flush into the top plate
-- TopPlate: 5.2 mm thick, smooth top (printed top face down), no lugs/text, **6 buttons** instead of 4
-- Button caps with a **flat top and flush multi-colour symbol** (two parts per cap)
-- Button holder with a third switch column and stiffening
-
-## Build status
-
-This remote was built and is in daily use. Some parts were improved **after** that build, based on what
-went wrong, and those changes have **not been printed yet**. Feedback / makes welcome.
-
-| Part | Status |
-|---|---|
-| ESPHome config, Home Assistant package, wiring | ✅ tested |
-| Top plate v2, throttle holder | ✅ printed and in use |
-| Body – XIAO cradle **v2** (rigid front stop + side snap beams) | ⚠️ not printed yet. v1 had a snap tab right in the direction of the USB-C insertion force and broke after a few plug cycles (my XIAO is hot-glued). |
-| Button holder with stiffening (3rd column) | ⚠️ not printed yet. The printed version without stiffening flexes, so the left buttons stick a little. |
-| `stl/retrofit/` braces for an unstiffened holder | ⚠️ not printed yet |
-| Button caps **v1.3** (flange clearance cut) | ⚠️ not printed yet. v1.2 caps were printed; on the left side the flange touched the throttle holder and ~1 mm had to be sanded off its edge. v1.3: flange 1.2 mm narrower on the side facing the holder. |
-
-## Repository layout
-
-| Folder | Content |
-|---|---|
-| [`esphome/`](esphome/) | ESPHome configuration for the remote |
-| [`homeassistant/`](homeassistant/) | Home Assistant package (helper, script, automations) |
-| [`stl/`](stl/) | Ready-to-print modified parts (see licence note) |
-| [`cad/`](cad/) | Python scripts that generate the modified parts from the original STL files |
-| [`docs/`](docs/) | Wiring, printing & assembly, Home Assistant setup |
-| [`CHANGELOG.md`](CHANGELOG.md) | What changed since the printed build |
-
-## Bill of materials
-
-| Qty | Part |
-|---|---|
-| 1 | Seeed Studio XIAO ESP32-C6 |
-| 6 | Tactile switch 12 × 12 × 7.3 mm |
-| 1 | Potentiometer 10 kΩ (throttle) |
-| 15 | M3 heat-set insert (hole Ø 3.9 mm, ≥ 4 mm deep) |
-| 15 | M3 × 6 (or × 8) socket head screw, DIN 912 / ISO 4762 |
-| – | Wire (~15–25 cm per lead), heat shrink, USB-C cable + 5 V power supply |
-| – | PLA in several colours (multi-colour printer recommended for the button caps) |
-
-## Quick start
-
-1. **Print** the parts from [`stl/`](stl/) – see [docs/printing-and-assembly.md](docs/printing-and-assembly.md).
-2. **Wire** the XIAO – see [docs/wiring.md](docs/wiring.md).
-3. **Flash** [`esphome/duplo-remote.yaml`](esphome/duplo-remote.yaml) with ESPHome (first time via USB, e.g. [web.esphome.io](https://web.esphome.io)).
-4. **Find the train's MAC address:** open the ESPHome logs and switch the train on – the log shows
-   `>>> LEGO hub found: name 'Train Base' MAC xx:xx:xx:xx:xx:xx`. Enter it as `train_mac` and flash again (OTA).
-5. **Calibrate the throttle:** read the diagnostic sensor *Throttle voltage* with the lever fully back and fully forward
-   and enter the values as `throttle_min` / `throttle_max`.
-6. Optional: set up the [Home Assistant package](docs/home-assistant.md).
-
-## Credits
-
-- Original idea and Espruino remote: [Wooden Bluetooth Remote for Lego Duplo Train](https://www.instructables.com/Wooden-Bluetooth-Remote-for-Lego-Duplo-Train/) by James Clarke
-- 3D model this project is based on: [Remote compatible with LEGO Duplo Train using ESP32](https://www.printables.com/model/878210-remote-compatible-with-lego-duplo-train-using-esp3) by [Mav_](https://www.printables.com/@Mav__1866170) on Printables, licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/)
-  – Mav_'s own ESP32 firmware (PlatformIO, GPL-3.0) is at [mav00/LDTrainRemote](https://github.com/mav00/LDTrainRemote); this project does not use that code, the remote here runs on ESPHome.
-  (The model is itself an adaptation of [Remote compatible with BRICK Duplo Train on ESP32](https://makerworld.com/en/models/462749))
-- BLE commands for ESPHome: [Lego Duplo train control with ESPHome](https://community.home-assistant.io/t/lego-duplo-train-control-with-esphome/637816) (Home Assistant Community)
+Ready-to-print modified parts, generated with the scripts in [`../cad`](../cad).
 
 ## Licence
 
-- Code, ESPHome and Home Assistant configuration, build scripts: [MIT](LICENSE)
-- 3D models in [`stl/`](stl/): remix of the original model by [Mav_](https://www.printables.com/@Mav__1866170), licensed under
-  [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) (attribution, **non-commercial**, share alike) – see [stl/README.md](stl/README.md).
+These files are a **remix** of [Remote compatible with LEGO Duplo Train using ESP32](https://www.printables.com/model/878210-remote-compatible-with-lego-duplo-train-using-esp3) by **[Mav_](https://www.printables.com/@Mav__1866170)** (Printables),
+which is licensed under [Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)](https://creativecommons.org/licenses/by-nc-sa/4.0/).
 
-LEGO® and DUPLO® are trademarks of the LEGO Group, which does not sponsor, authorise or endorse this project.
+In accordance with that licence, the files in this folder are licensed under the **same licence (CC BY-NC-SA 4.0)**:
+
+- **Attribution** – credit the original author and this remix.
+- **NonCommercial** – no commercial use (e.g. selling prints or files).
+- **ShareAlike** – remixes of these files must be published under the same licence.
+
+Changes made to the original: see [`../cad/README.md`](../cad/README.md).
+
+The throttle stick is used unchanged – download it from the original model.

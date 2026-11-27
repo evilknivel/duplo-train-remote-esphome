@@ -33,7 +33,7 @@ Each script can also be run on its own – see the usage line at the top of each
 | `topplate.py` | Rebuilds the plate 5.2 mm thick without lugs and text, 6 button holes, chamfers instead of fillets (printed top face down), counterbores for M3 socket head screws, lever-holder screws moved 3.5 mm outward, 5th button-holder screw |
 | `throttle_holder.py` | M3 insert bosses (Ø 8 mm), moved 3.5 mm outward |
 | `button_holder.py` | M3 insert posts (Ø 8 mm), third switch column, stiffening plate + 5th screw post (`--no-stiffening` to omit) |
-| `buttons.py` | Flat top, flush 1 mm symbol inlay as separate part, shaft +3 mm, flange clearance cut for the throttle holder (v1.3), two extra caps (speaker, star) |
+| `buttons.py` | Flat top, flush 1 mm symbol inlay as separate part, shaft +3 mm, flange 1.2 mm narrower on the throttle-holder side (v1.3), two extra caps (speaker, star) |
 | `brace.py` | Glue-on braces for a button holder without stiffening |
 
 Key dimensions (clearances, insert diameter, thicknesses) are constants at the top of each script.

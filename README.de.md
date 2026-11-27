@@ -27,7 +27,7 @@ diese Änderungen sind **noch nicht gedruckt**:
 | Body – XIAO-Halterung **v2** (starrer Anschlag vorne + seitliche Rastbalken) | ⚠️ ungedruckt. v1: Rastnase lag genau in Steckrichtung des USB-C und brach ab (XIAO bei mir eingeklebt). |
 | Tasterhalter mit Versteifung (3. Spalte) | ⚠️ ungedruckt. Die gedruckte Version ohne Versteifung federt, linke Tasten haken leicht. |
 | `stl/retrofit/` Streben zum Nachrüsten | ⚠️ ungedruckt |
-| Tastenkappen **v1.3** (Freischnitt am Kragen) | ⚠️ ungedruckt. v1.2 gedruckt; links streifte der Kragen am Gashebel-Halter und wurde abgeschliffen. v1.3 nimmt genau dieses Material weg. |
+| Tastenkappen **v1.3** (Freischnitt am Kragen) | ⚠️ ungedruckt. v1.2 gedruckt; links streifte der Kragen am Gashebel-Halter, ca. 1 mm wurde abgeschliffen. v1.3: Kragen auf der Seite zum Halter 1,2 mm schmaler. |
 
 ## Kurzanleitung
 

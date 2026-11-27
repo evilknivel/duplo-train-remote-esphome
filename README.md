@@ -44,7 +44,7 @@ went wrong, and those changes have **not been printed yet**. Feedback / makes we
 | Body – XIAO cradle **v2** (rigid front stop + side snap beams) | ⚠️ not printed yet. v1 had a snap tab right in the direction of the USB-C insertion force and broke after a few plug cycles (my XIAO is hot-glued). |
 | Button holder with stiffening (3rd column) | ⚠️ not printed yet. The printed version without stiffening flexes, so the left buttons stick a little. |
 | `stl/retrofit/` braces for an unstiffened holder | ⚠️ not printed yet |
-| Button caps **v1.3** (flange clearance cut) | ⚠️ not printed yet. v1.2 caps were printed; on the left side the flange touched the throttle holder and had to be sanded. v1.3 removes exactly that material. |
+| Button caps **v1.3** (flange clearance cut) | ⚠️ not printed yet. v1.2 caps were printed; on the left side the flange touched the throttle holder and ~1 mm had to be sanded off its edge. v1.3: flange 1.2 mm narrower on the side facing the holder. |
 
 ## Repository layout
 

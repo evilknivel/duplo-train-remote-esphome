@@ -16,18 +16,18 @@ ZTOP = 10.0      # flat top of the original cap (raised symbol above is removed)
 DEPTH = 1.0      # inlay depth (5 layers @ 0.2 mm)
 EXTEND, ZCUT = 3.0, 6.0   # lengthen the plain cylindrical shaft by EXTEND at height ZCUT
 
-# Clearance cut (v1.3): on the left side of the remote the retaining flange (r 16.6 mm) touched the
-# throttle stick holder. Material is removed from the flange in the two mirrored contact zones and at
-# the outer edge, so every cap fits in every position. The rest of the flange still retains the cap.
-CLEAR_Z = 2.6             # cut height above the cap's bottom face (the centre plunger is not touched)
+# Clearance (v1.3): on the left side of the remote the retaining flange (r 16.6 mm) rubbed on the
+# throttle stick holder (on the printed build ~1 mm had to be sanded off the flange edge).
+# The flange is reduced to r 15.4 mm on the half facing the holder (-x); the other half stays full.
+# Top plate hole r 14.58 mm -> the cap is still retained all around.
+FLANGE_R_CUT = 15.4
+FLANGE_Z = 2.3            # just above the flange (flange top at ~2.0 mm, shaft r 14.2 above is untouched)
 
 
 def clearance_cutter():
-    return mf.Manifold.batch_boolean([
-        mf.Manifold.cube([30, 10, CLEAR_Z + 1]).translate([-31.0, 10.5, -1]),     # x < -1, y > 10.5
-        mf.Manifold.cube([30, 10, CLEAR_Z + 1]).translate([-31.0, -20.5, -1]),    # x < -1, y < -10.5
-        mf.Manifold.cube([5, 40, CLEAR_Z + 1]).translate([-21.0, -20, -1]),       # x < -16
-    ], mf.OpType.Add)
+    half = mf.Manifold.cube([20, 40, FLANGE_Z + 1]).translate([-20, -20, -1])
+    return half - mf.Manifold.cylinder(FLANGE_Z + 3, FLANGE_R_CUT, FLANGE_R_CUT, 256).translate([0, 0, -2])
+
 
 orig_dir, outdir = sys.argv[1], sys.argv[2]
 os.makedirs(outdir, exist_ok=True)
