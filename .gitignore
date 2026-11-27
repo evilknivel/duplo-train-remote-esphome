@@ -1,0 +1,10 @@
+# ESPHome
+esphome/secrets.yaml
+esphome/.esphome/
+.esphome/
+# Python
+__pycache__/
+*.pyc
+.venv/
+# original model files (not redistributed)
+cad/originals/
