@@ -64,7 +64,7 @@ went wrong, and those changes have **not been printed yet**. Feedback / makes we
 | 1 | Seeed Studio XIAO ESP32-C6 – or an ESP32-C6 DevKitC-1 style board with 2× USB-C (see below) |
 | 6 | Tactile switch 12 × 12 × 7.3 mm |
 | 1 | Potentiometer 10 kΩ (throttle) |
-| 15 | M3 heat-set insert (hole Ø 3.9 mm, ≥ 4 mm deep) |
+| 15 | M3 heat-set insert, short version M3 × 5.7 mm, Ø 4.6 mm (e.g. CNC Kitchen) – holes are Ø 4.0 mm, ≥ 6.9 mm deep |
 | 15 | M3 × 6 (or × 8) socket head screw, DIN 912 / ISO 4762 |
 | – | Wire (~15–25 cm per lead), heat shrink, USB-C cable + 5 V power supply |
 | – | PLA in several colours (multi-colour printer recommended for the button caps) |

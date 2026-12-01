@@ -94,7 +94,7 @@ pocket = rrect_y(X0, ZC, 12.8, 7.4, 2.5, Y_BACK+1.2, WALL_OUT+1)
 M = M - snug - pocket
 
 # ---------- M3 heat-set inserts for the 6 lid screws (was M2, d3.5) ----------
-INSERT_D = 3.9                      # per insert package: 3.9 mm hole, >= 4 mm deep
+INSERT_D = 4.0                      # CNC Kitchen M3x5.7: 4.0 mm hole, >= 6.7 mm deep, >= 1.6 mm wall
 TILT = np.degrees(np.arctan(1.2/5.75))   # hole axis = lid normal, 11.79 deg
 for x in (-85.0, 0.0, 85.0):
     for by, bz in ((-53.21, 19.468), (56.903, 42.408)):     # bottom centre of existing hole (depth 6.8)

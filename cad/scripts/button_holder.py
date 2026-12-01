@@ -12,8 +12,8 @@ H = load(src)
 ZB, ZT = F32(-5.2), F32(4.2)          # base underside / post top (= TopPlate underside)
 from meshio_util import box
 
-# ---- 1) M3 inserts in the 4 corner posts: posts r=4 (2 mm wall), hole 3.9 x 7 ----
-INSERT_D, DEPTH = 3.9, 7.0
+# ---- 1) M3 inserts in the 4 corner posts: posts r=4 (2 mm wall), hole 4.0 x 7 ----
+INSERT_D, DEPTH = 4.0, 7.0   # CNC Kitchen M3x5.7: hole 4.0, >= 6.7 deep
 for sx in (1,-1):
     for sy in (1,-1):
         cx, cy = sx*38.3, sy*38.3

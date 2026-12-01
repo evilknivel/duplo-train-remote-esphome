@@ -22,7 +22,8 @@ The caps are 3 mm longer than the originals to match the thicker top plate.
 
 ## Assembly
 
-1. **Heat-set inserts (M3, Ø 3.9 mm holes):**
+1. **Heat-set inserts (M3 × 5.7 mm, e.g. CNC Kitchen; Ø 4.0 mm holes, ≥ 6.9 mm deep, ≥ 1.87 mm wall):**
+   Set the soldering iron to printing temperature + 10–20 °C.
    6 × body (lid screws), 5 × button holder, 4 × throttle holder.
 2. **XIAO (cradle v2, not printed yet):** slide the USB-C connector into the opening in the back wall at an angle,
    then press the front edge down until the two side snap beams click over the board. Plugging in the cable pushes

@@ -8,7 +8,7 @@ from meshio_util import load, save
 src, dst = sys.argv[1], sys.argv[2]
 H = load(src)
 ZT = 20.0
-INSERT_D, DEPTH = 3.9, 7.0
+INSERT_D, DEPTH = 4.0, 7.0   # CNC Kitchen M3x5.7: hole 4.0, >= 6.7 deep
 SHIFT = 3.5                      # must match LEVER_SHIFT in top plate
 R_OLD, R_NEW = 3.0, 4.0          # boss radius old (M2) / new (M3 insert, 2 mm wall)
 for x in (-11.35, 9.05):

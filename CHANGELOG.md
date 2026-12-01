@@ -1,6 +1,8 @@
 # Changelog
 
 ## Unreleased (printed parts not yet verified)
+- **Heat-set insert holes Ø 3.9 → Ø 4.0 mm** (body, button holder, throttle holder) to match the recommended hole of
+  standard M3 × 5.7 inserts (CNC Kitchen: Ø 4.0, ≥ 6.7 mm deep, ≥ 1.6 mm wall). Checked: depth ≥ 6.9 mm, wall ≥ 1.87 mm.
 - **Alternative board: ESP32-C6 DevKitC-1 style** (e.g. MUSE LAB, 2× USB-C, CH343). New body variant
   `stl/body/body_devkitc6.stl` (`cad/scripts/body_devkitc6.py`, built from `body.stl`): the XIAO cradle is replaced
   by a holder for the larger board (rigid front stop with hold-down lip, two support ribs, snap beams at the back

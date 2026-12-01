@@ -30,7 +30,7 @@ Each script can also be run on its own – see the usage line at the top of each
 
 | Script | Changes |
 |---|---|
-| `body.py` | Removes the 4 standoffs of the ESP32 18650 board, closes the old USB and switch openings, adds a cradle for the XIAO ESP32-C6 (v2: rigid front stop + two horizontal snap beams that flex sideways, USB-C opening with pocket for the plug overmould), M3 insert holes Ø 3.9 × 6.8 mm for the lid screws |
+| `body.py` | Removes the 4 standoffs of the ESP32 18650 board, closes the old USB and switch openings, adds a cradle for the XIAO ESP32-C6 (v2: rigid front stop + two horizontal snap beams that flex sideways, USB-C opening with pocket for the plug overmould), M3 insert holes Ø 4.0 × 6.8 mm for the lid screws (CNC Kitchen M3 × 5.7: hole Ø 4.0, ≥ 6.7 mm deep) |
 | `topplate.py` | Rebuilds the plate 5.2 mm thick without lugs and text, 6 button holes, chamfers instead of fillets (printed top face down), counterbores for M3 socket head screws, lever-holder screws moved 3.5 mm outward, 5th button-holder screw |
 | `throttle_holder.py` | M3 insert bosses (Ø 8 mm), moved 3.5 mm outward |
 | `button_holder.py` | M3 insert posts (Ø 8 mm), third switch column, stiffening plate + 5th screw post (`--no-stiffening` to omit) |
