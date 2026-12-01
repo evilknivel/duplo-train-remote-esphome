@@ -48,16 +48,16 @@ The board lies flat at the back right, component side up, USB-C ports towards th
 button holder with ~19 mm of room above the PCB. Only the port labelled **ESP32C6** (native USB) is reachable from
 outside; it is used for power, flashing and logs.
 
-**Measure your board first.** The default dimensions were estimated from a product photo. Check them with
-calipers, adjust the constants marked `(*)` at the top of `cad/scripts/body_devkitc6.py` and rebuild
+**Check your board first.** The default dimensions come from the seller's dimension drawing (54 × 28 mm overall,
+including USB-C receptacles and antenna tab). Check them with calipers, adjust the constants marked `(*)` at the top of `cad/scripts/body_devkitc6.py` and rebuild
 (`python cad/scripts/body_devkitc6.py stl/body/body.stl stl/body/body_devkitc6.stl stl/body/holder_test_devkitc6.stl`):
 
 | Constant | Default | What to measure |
 |---|---|---|
 | `PCB_W` | 28.0 | board width across the two pin rows |
-| `L_STOP` | 44.5 | front edge of the main PCB (beside the antenna tab) → front face of the USB-C receptacles |
-| `ANT_W` / `ANT_L` | 18.2 / 6.5 | width of the module / how far the antenna tab sticks out in front of the PCB |
-| `USB_OFF` | 7.0 | centre of the "ESP32C6" USB-C port → board centre line |
+| `L_STOP` | 47.5 | front edge of the main PCB (beside the antenna tab) → front face of the USB-C receptacles |
+| `ANT_W` / `ANT_L` | 18.6 / 6.5 | width of the module / how far the antenna tab sticks out in front of the PCB |
+| `USB_OFF` | 7.5 | centre of the "ESP32C6" USB-C port → board centre line |
 | `PCB_T` | 1.6 | PCB thickness |
 
 Print `holder_test_devkitc6.stl` (~30 min) before the whole body.

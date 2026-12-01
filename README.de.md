@@ -34,7 +34,7 @@ diese Änderungen sind **noch nicht gedruckt**:
 Statt des XIAO geht auch ein größeres ESP32-C6-Entwicklungsboard mit 2× USB-C (z. B. MUSE LAB, ESP32-C6-WROOM-1-N4):
 [`esphome/duplo-remote-devkitc6.yaml`](esphome/duplo-remote-devkitc6.yaml), Gehäuse `stl/body/body_devkitc6.stl`
 (gleiche Außenmaße und Befestigungspunkte, Halterung für das Board), Pinbelegung in [docs/wiring.md](docs/wiring.md).
-⚠️ Ungedruckt, Maße aus einem Produktfoto geschätzt – vorher nachmessen
+⚠️ Ungedruckt, Maße aus der Händler-Maßzeichnung – vorher nachmessen
 ([Details](docs/printing-and-assembly.md#variant-esp32-c6-devkitc-1-style-board)).
 
 ## Kurzanleitung

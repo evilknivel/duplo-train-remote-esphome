@@ -9,7 +9,8 @@ Board placement: flat on the floor at the back right (under the button holder, w
 board), long side along y, component side up, USB-C ports facing the back wall. Only the native "ESP32C6"
 USB-C port gets an opening in the back wall (flashing, logs, power); the CH343 port stays inside.
 
-MEASURE YOUR BOARD and adjust the constants marked (*) - the defaults are estimates from a product photo.
+Defaults (*) taken from the seller's dimension drawing (54 x 28 mm incl. USB-C and antenna tab).
+Check them on your board with calipers before printing.
 """
 import sys, numpy as np, manifold3d as mf
 from meshio_util import load, save, box, F32
@@ -34,11 +35,11 @@ M = M + box(55.5, 79.5, WALL_IN, WALL_OUT, FLOOR, 30.0)            # rebuild the
 
 # ---------- 2) dev board holder ----------
 PCB_W   = 28.0    # (*) board width (across the pin rows)
-L_STOP  = 44.5    # (*) front edge of the main PCB (the "shoulder" next to the antenna tab) -> front face of the USB-C receptacles
+L_STOP  = 47.5    # (*) front edge of the main PCB (the "shoulder" next to the antenna tab) -> front face of the USB-C receptacles
 PCB_T   = 1.6     # (*) PCB thickness
-ANT_W   = 18.2    # (*) width of the module / antenna tab sticking out at the front (+ clearance)
+ANT_W   = 18.6    # (*) width of the module / antenna tab sticking out at the front (+ clearance)
 ANT_L   = 6.5     # (*) how far the antenna tab sticks out in front of the shoulder (+ clearance)
-USB_OFF = 7.0     # (*) native USB-C port centre: offset from the board centre line towards the "GND 2 3 TX RX ..." pin row
+USB_OFF = 7.5     # (*) native USB-C port centre: offset from the board centre line towards the "GND 2 3 TX RX ..." pin row
 USB_W, USB_H = 8.94, 3.26                    # USB-C receptacle shell (top mounted)
 CL = 0.3                                     # fit clearance
 XC = 60.0                                    # board centre line (x); keeps clear of the corner screw boss at x=85
@@ -66,7 +67,7 @@ for s in (-1, 1):
 # shoulder corners (beside the module), a cut-out leaves the antenna tab free
 STOP_T = 4.0
 parts.append(box(XC-hx-RW, XC+hx+RW, Y_SH-CL-STOP_T, Y_SH-CL, FLOOR-0.5, ZT+2.2))
-LIP = 1.0                                    # lip overlap over the PCB (keep the first pin pads free!)
+LIP = 0.8                                    # lip overlap over the PCB (keep the first pin pads free!)
 for s in (-1, 1):
     xa, xb = sorted([XC+s*(ANT_W/2+0.6), XC+s*(hx+RW)])
     parts.append(box(xa, xb, Y_SH-CL-0.01, Y_SH+LIP, ZT+0.25, ZT+2.2))

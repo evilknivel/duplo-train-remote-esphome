@@ -6,7 +6,7 @@
   by a holder for the larger board (rigid front stop with hold-down lip, two support ribs, snap beams at the back
   corners), USB-C opening moved to the native "ESP32C6" port. Outer shape, lid screws and all mounting points are
   unchanged. Matching ESPHome config `esphome/duplo-remote-devkitc6.yaml` (no XIAO RF switch, extra button 2 on GPIO19).
-  Board dimensions are estimated from a product photo – measure your board first (see `docs/wiring.md`).
+  Board dimensions from the seller's drawing (54 × 28 mm) – check your board first (see `docs/wiring.md`).
 - **Body:** XIAO cradle v2 – the v1 snap tab sat in line with the USB-C insertion force and broke.
   Now a rigid 4 mm front stop takes the force; two horizontal snap beams at the front corners hold the board
   down and flex sideways (in the layer plane, i.e. along the strong direction of an FDM print).

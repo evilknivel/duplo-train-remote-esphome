@@ -76,7 +76,7 @@ It has the same chip, so the throttle (ADC up to ~3.3 V) and BLE + Wi-Fi work th
 Use `stl/body/body_devkitc6.stl` (same outside and mounting points, holder for the dev board),
 [`esphome/duplo-remote-devkitc6.yaml`](esphome/duplo-remote-devkitc6.yaml) and the pin table in
 [docs/wiring.md](docs/wiring.md#variant-esp32-c6-devkitc-1-style-board). ⚠️ Not printed yet, and the holder
-dimensions are estimated from a photo – measure your board first ([details](docs/printing-and-assembly.md#variant-esp32-c6-devkitc-1-style-board)).
+dimensions come from the seller's drawing – check your board first ([details](docs/printing-and-assembly.md#variant-esp32-c6-devkitc-1-style-board)).
 
 Other ESP32 chips with Bluetooth LE + Wi-Fi (ESP32, -C3, -S3) work in principle as well, but need their own pin
 mapping. The ESP32-C3 ADC only measures up to ~2.5 V, so the throttle would saturate before full forward.
