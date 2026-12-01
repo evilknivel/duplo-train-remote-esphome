@@ -50,7 +50,7 @@ went wrong, and those changes have **not been printed yet**. Feedback / makes we
 
 | Folder | Content |
 |---|---|
-| [`esphome/`](esphome/) | ESPHome configuration for the remote |
+| [`esphome/`](esphome/) | ESPHome configuration for the remote (XIAO ESP32-C6; variant for an ESP32-C6 DevKitC-1 style board) |
 | [`homeassistant/`](homeassistant/) | Home Assistant package (helper, script, automations) |
 | [`stl/`](stl/) | Ready-to-print modified parts (see licence note) |
 | [`cad/`](cad/) | Python scripts that generate the modified parts from the original STL files |
@@ -61,13 +61,26 @@ went wrong, and those changes have **not been printed yet**. Feedback / makes we
 
 | Qty | Part |
 |---|---|
-| 1 | Seeed Studio XIAO ESP32-C6 |
+| 1 | Seeed Studio XIAO ESP32-C6 – or an ESP32-C6 DevKitC-1 style board with 2× USB-C (see below) |
 | 6 | Tactile switch 12 × 12 × 7.3 mm |
 | 1 | Potentiometer 10 kΩ (throttle) |
 | 15 | M3 heat-set insert (hole Ø 3.9 mm, ≥ 4 mm deep) |
 | 15 | M3 × 6 (or × 8) socket head screw, DIN 912 / ISO 4762 |
 | – | Wire (~15–25 cm per lead), heat shrink, USB-C cable + 5 V power supply |
 | – | PLA in several colours (multi-colour printer recommended for the button caps) |
+
+### Alternative board: ESP32-C6 DevKitC-1 style
+
+Instead of the XIAO you can use a larger ESP32-C6 dev board with 2× USB-C (e.g. MUSE LAB, ESP32-C6-WROOM-1-N4).
+It has the same chip, so the throttle (ADC up to ~3.3 V) and BLE + Wi-Fi work the same.
+Use `stl/body/body_devkitc6.stl` (same outside and mounting points, holder for the dev board),
+[`esphome/duplo-remote-devkitc6.yaml`](esphome/duplo-remote-devkitc6.yaml) and the pin table in
+[docs/wiring.md](docs/wiring.md#variant-esp32-c6-devkitc-1-style-board). ⚠️ Not printed yet, and the holder
+dimensions are estimated from a photo – measure your board first ([details](docs/printing-and-assembly.md#variant-esp32-c6-devkitc-1-style-board)).
+
+Other ESP32 chips with Bluetooth LE + Wi-Fi (ESP32, -C3, -S3) work in principle as well, but need their own pin
+mapping. The ESP32-C3 ADC only measures up to ~2.5 V, so the throttle would saturate before full forward.
+ESP32-S2 and ESP8266 have no Bluetooth.
 
 ## Quick start
 

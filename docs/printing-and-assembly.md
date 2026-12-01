@@ -5,6 +5,8 @@
 | File | Notes |
 |---|---|
 | `stl/body/body.stl` | Floor down. XIAO cradle at the back right, USB-C opening in the back wall. |
+| `stl/body/body_devkitc6.stl` | **Instead of** `body.stl` if you use an ESP32-C6 DevKitC-1 style board (see below). Floor down. |
+| `stl/body/holder_test_devkitc6.stl` | Optional: the dev board holder with a piece of floor and back wall, to check the fit first. |
 | `stl/topplate/topplate_print.stl` | Already oriented **top face down** for a smooth top. No supports (the counterbore floors bridge fine). |
 | `stl/throttle-holder/throttle_holder.stl` | As provided. |
 | `stl/button-holder/button_holder.stl` | Base down. Includes the third switch column and the 5th screw post. |
@@ -37,3 +39,30 @@ The caps are 3 mm longer than the originals to match the thicker top plate.
 
 To check the XIAO fit and the USB-C cable before printing the whole body, generate a cut-out of the cradle area
 (e.g. in your slicer with a cutting plane, region x 53–81 mm, y 31–60 mm of `body.stl`).
+
+## Variant: ESP32-C6 DevKitC-1 style board
+
+`stl/body/body_devkitc6.stl` has the same outside, lid screws and mounting points as `body.stl`; only the XIAO cradle
+is replaced by a holder for a 2× USB-C ESP32-C6 dev board (e.g. MUSE LAB, ESP32-C6-WROOM-1-N4).
+The board lies flat at the back right, component side up, USB-C ports towards the back wall, and sits under the
+button holder with ~19 mm of room above the PCB. Only the port labelled **ESP32C6** (native USB) is reachable from
+outside; it is used for power, flashing and logs.
+
+**Measure your board first.** The default dimensions were estimated from a product photo. Check them with
+calipers, adjust the constants marked `(*)` at the top of `cad/scripts/body_devkitc6.py` and rebuild
+(`python cad/scripts/body_devkitc6.py stl/body/body.stl stl/body/body_devkitc6.stl stl/body/holder_test_devkitc6.stl`):
+
+| Constant | Default | What to measure |
+|---|---|---|
+| `PCB_W` | 28.0 | board width across the two pin rows |
+| `L_STOP` | 44.5 | front edge of the main PCB (beside the antenna tab) → front face of the USB-C receptacles |
+| `ANT_W` / `ANT_L` | 18.2 / 6.5 | width of the module / how far the antenna tab sticks out in front of the PCB |
+| `USB_OFF` | 7.0 | centre of the "ESP32C6" USB-C port → board centre line |
+| `PCB_T` | 1.6 | PCB thickness |
+
+Print `holder_test_devkitc6.stl` (~30 min) before the whole body.
+
+**Mounting:** solder the wires (or down-facing pin headers, up to 9.5 mm) first. Tilt the board, push the front edge
+of the PCB under the two lips of the front stop, then press the USB end down until the two snap beams click over
+the board. The plug insertion force goes into the rigid front stop. Leave the two corner pins at the front edge
+(GND on both rows) free – the lips sit right next to them; use the other GND pins.

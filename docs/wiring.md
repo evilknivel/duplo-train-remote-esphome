@@ -40,3 +40,26 @@ the internal pull-ups are used, no resistors needed.
 
 1. Multimeter, continuity: each pin lead ↔ GND beeps **only** while the button is pressed; pin leads never beep against each other.
 2. ESPHome logs: every button press shows `'Button …' >> ON`; the sensor *Throttle voltage* changes smoothly when moving the lever.
+
+## Variant: ESP32-C6 DevKitC-1 style board
+
+For a 2× USB-C ESP32-C6 dev board (e.g. MUSE LAB, ESP32-C6-WROOM-1-N4) use
+[`esphome/duplo-remote-devkitc6.yaml`](../esphome/duplo-remote-devkitc6.yaml) and
+`stl/body/body_devkitc6.stl`. Same functions; the GPIOs are the same as on the XIAO except extra button 2.
+
+| Board label | GPIO | Connection |
+|---|---|---|
+| 0 | GPIO0 | Potentiometer wiper (middle leg) |
+| 1 | GPIO1 | Button horn (yellow) |
+| 2 | GPIO2 | Button light (white) |
+| 21 | GPIO21 | Button water (blue) |
+| 22 | GPIO22 | Button stop (red) |
+| 23 | GPIO23 | Extra button 1 (Home Assistant) |
+| 19 | GPIO19 | Extra button 2 (Home Assistant) – on the XIAO this is GPIO16, which is "TX" (CH343) here |
+| 3V3 | – | Potentiometer outer leg |
+| GND | – | Potentiometer other outer leg + one leg of every button (not the two GND pins at the antenna end, see assembly) |
+
+- Do not use: 12/13 (USB D−/D+), 8 (RGB LED), 4/5/8/9/15 (strapping pins), TX/RX (CH343 USB-UART).
+- Use the USB-C port labelled **ESP32C6** for power, flashing and logs – it is the one in the back wall.
+- No RF-switch code: the XIAO ESP32-C6 needs GPIO3/GPIO14 to select its antenna, this board has its antenna
+  directly on the module.

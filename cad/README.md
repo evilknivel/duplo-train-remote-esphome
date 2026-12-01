@@ -18,7 +18,8 @@ Expected originals in `cad/originals/`:
 | File | Used by |
 |---|---|
 | `RLDT - Body v1.0.stl` | `body.py` |
-| `RLDT - TopPlate v1.0.stl` | `topplate.py` |
+| `RLDT - TopPlate v1.0.stl` | `body_devkitc6.py` | Variant for an ESP32-C6 DevKitC-1 style board: takes the finished `body.stl`, removes the XIAO cradle, closes its USB-C opening, adds a holder for the dev board (front stop with lip, support ribs, snap beams at the back corners) and a USB-C opening for the native port. Needs no original file. Board dimensions are constants at the top (marked `(*)`) |
+| `topplate.py` |
 | `RLDT - Throttle Stick Holder v1.0.stl` | `throttle_holder.py` |
 | `RLDT - Button Holder v1.0.stl` | `button_holder.py` |
 | `RLDT - Button Light / Music / Stop / Water v1.0.stl` | `buttons.py` |

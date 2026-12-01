@@ -32,6 +32,8 @@ for sub in ('body', 'topplate', 'throttle-holder', 'button-holder', 'buttons', '
     os.makedirs(os.path.join(OUT, sub), exist_ok=True)
 
 run('body.py', o('body'), os.path.join(OUT, 'body', 'body.stl'))
+run('body_devkitc6.py', os.path.join(OUT, 'body', 'body.stl'), os.path.join(OUT, 'body', 'body_devkitc6.stl'),
+    os.path.join(OUT, 'body', 'holder_test_devkitc6.stl'))
 run('topplate.py', o('topplate'), os.path.join(OUT, 'topplate'))
 run('throttle_holder.py', o('throttle_holder'), os.path.join(OUT, 'throttle-holder', 'throttle_holder.stl'))
 run('button_holder.py', o('button_holder'), os.path.join(OUT, 'button-holder', 'button_holder.stl'))

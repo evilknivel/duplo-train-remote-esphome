@@ -29,6 +29,14 @@ diese Änderungen sind **noch nicht gedruckt**:
 | `stl/retrofit/` Streben zum Nachrüsten | ⚠️ ungedruckt |
 | Tastenkappen **v1.3** (Freischnitt am Kragen) | ⚠️ ungedruckt. v1.2 gedruckt; links streifte der Kragen am Gashebel-Halter, ca. 1 mm wurde abgeschliffen. v1.3: Kragen auf der Seite zum Halter 1,2 mm schmaler. |
 
+## Alternative: ESP32-C6-DevKitC-1-Board
+
+Statt des XIAO geht auch ein größeres ESP32-C6-Entwicklungsboard mit 2× USB-C (z. B. MUSE LAB, ESP32-C6-WROOM-1-N4):
+[`esphome/duplo-remote-devkitc6.yaml`](esphome/duplo-remote-devkitc6.yaml), Gehäuse `stl/body/body_devkitc6.stl`
+(gleiche Außenmaße und Befestigungspunkte, Halterung für das Board), Pinbelegung in [docs/wiring.md](docs/wiring.md).
+⚠️ Ungedruckt, Maße aus einem Produktfoto geschätzt – vorher nachmessen
+([Details](docs/printing-and-assembly.md#variant-esp32-c6-devkitc-1-style-board)).
+
 ## Kurzanleitung
 
 1. Teile aus [`stl/`](stl/) drucken ([Druck & Montage](docs/printing-and-assembly.md)).
