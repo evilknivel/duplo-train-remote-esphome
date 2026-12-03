@@ -97,13 +97,6 @@ V = [
 #   the config compiles, but run-time stability is not tested. No OTA headroom on 2 MB flash variants -> check the
 #   flash size of your module (ESP8684H2 = 2 MB, ESP8684H4 = 4 MB) and set flash_size accordingly.
 # Do not use: 8, 9 (strapping pins), 11-17 (flash), 19/20 (UART0 RX/TX, USB-UART bridge on most boards)."""),
- dict(file="esp32h2", title="ESP32-H2 - ESP32-H2-DevKitM-1 and other ESP32-H2 boards  *** NO WI-FI ***",
-      variant="esp32h2", board="esp32-h2-devkitm-1", flash="4MB", nowifi=True,
-      pins=dict(pot=1, horn=2, light=3, water=4, stop=5, x1=10, x2=11),
-      rv="1 kOhm", umax="3.0", rng="not verified for the H2 (Espressif: up to approx. 3 V)", tmin="0.10", tmax="2.95",
-      notes="""# The ESP32-H2 has Bluetooth LE but NO Wi-Fi: the remote controls the train stand-alone, there is NO Home Assistant
-#   connection and no OTA - updates only via USB. The extra buttons have no function (kept for the wiring).
-# Do not use: 8, 9, 25 (strapping pins), 26/27 (USB), 6, 7, 15-21 (flash on some H2 variants), 8 (RGB LED on DevKitM-1)."""),
 ]
 
 def header(v):
@@ -146,12 +139,5 @@ for v in V:
     type: esp-idf
 """
     b = re.sub(r"esp32:\n  board: .*?\n    type: esp-idf\n", esp, b, flags=re.S)
-    if v.get("nowifi"):
-        b = re.sub(r"api:\n.*?\ncaptive_portal:\n\n", "", b, flags=re.S) if "captive_portal" in b else \
-            re.sub(r"api:\n.*?reboot_timeout: 0s        # \.\.\.and without Wi-Fi\n\n",
-                   "# No api, ota and Wi-Fi blocks here: the ESP32-H2 has no Wi-Fi.\n\n", b, flags=re.S)
-        assert not re.search(r"^(api|wifi|ota):", b, re.M)
-        b = b.replace("# ---------------- Home Assistant ----------------",
-                      "# ---------------- Template entities (no Home Assistant on the H2, kept for identical behaviour) ----------------")
     open(f"{ROOT}/esphome/duplo-remote-{v['file']}.yaml", "w").write(header(v) + b)
     print("wrote", v["file"])

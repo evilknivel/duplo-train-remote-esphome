@@ -1,7 +1,7 @@
 # Supported ESP32 boards
 
 The remote needs a chip with **Bluetooth LE** (connection to the train). **Wi-Fi** is only needed for Home Assistant.
-Every ESP32 variant with Bluetooth LE works with ESPHome's `ble_client`. There is one ESPHome config per chip family
+Every ESP32 variant with Bluetooth LE **and Wi-Fi** works with ESPHome's `ble_client`. There is one ESPHome config per chip family
 in [`esphome/`](../esphome). All of them have the same functions, entities and names (so the
 [Home Assistant package](home-assistant.md) works with every variant); only chip, pins and the throttle calibration differ.
 
@@ -15,9 +15,9 @@ in [`esphome/`](../esphome). All of them have the same functions, entities and n
 | ESP32-C5 | [`duplo-remote-esp32c5.yaml`](../esphome/duplo-remote-esp32c5.yaml) | ESP32-C5-DevKitC-1 (dual-band Wi-Fi 6) | ✅ | 1 kΩ (precaution) | config valid, not tested on hardware |
 | ESP32-C61 | [`duplo-remote-esp32c61.yaml`](../esphome/duplo-remote-esp32c61.yaml) | ESP32-C61-DevKitC-1 | ✅ | 1 kΩ (precaution) | config valid, not tested on hardware |
 | ESP32-C2 | [`duplo-remote-esp32c2.yaml`](../esphome/duplo-remote-esp32c2.yaml) | ESP8684-DevKitM-1 | ✅ (very little RAM) | **3.9 kΩ** | config valid, not tested on hardware |
-| ESP32-H2 | [`duplo-remote-esp32h2.yaml`](../esphome/duplo-remote-esp32h2.yaml) | ESP32-H2-DevKitM-1 | ❌ **no Wi-Fi** – train control only, no Home Assistant, no OTA | 1 kΩ (precaution) | config valid, not tested on hardware |
 
-**Not possible:** ESP32-S2 and ESP8266 (no Bluetooth), ESP32-P4 (no radio at all).
+**Not supported:** ESP32-S2 and ESP8266 (no Bluetooth), ESP32-P4 (no radio at all), ESP32-H2 / -H4 (Bluetooth
+but no Wi-Fi – the train would work, but without Home Assistant half of the functions are missing).
 
 **Recommendation:** the ESP32-C6 (XIAO or DevKitC-1) – newest chip, ADC up to ~3.3 V (no resistor), plenty of RAM.
 A classic ESP32 or an ESP32-C3 is fine as well, e.g. if you already have one; just add the throttle resistor.
@@ -32,15 +32,14 @@ the USB cable then has to be led through a hole you drill yourself.
 All buttons are wired between their GPIO and GND, the internal pull-ups are used (no resistors).
 The potentiometer (10 kΩ) goes to 3V3 and GND – **never 5 V** – with the wiper on the ADC pin.
 
-| Function | XIAO C6 | C6 DevKitC-1 | ESP32 | ESP32-C3 | ESP32-S3 | ESP32-C5 | ESP32-C61 | ESP32-C2 | ESP32-H2 |
-|---|---|---|---|---|---|---|---|---|---|
-| Throttle pot wiper (ADC1) | GPIO0 (D0) | GPIO0 | GPIO34 | GPIO3 | GPIO8 | GPIO6 | GPIO1 | GPIO0 | GPIO1 |
-| Horn (yellow) | GPIO1 (D1) | GPIO1 | GPIO32 | GPIO4 | GPIO4 | GPIO3 | GPIO3 | GPIO1 | GPIO2 |
-| Light (white) | GPIO2 (D2) | GPIO2 | GPIO33 | GPIO5 | GPIO5 | GPIO4 | GPIO4 | GPIO2 | GPIO3 |
-| Water (blue) | GPIO21 (D3) | GPIO21 | GPIO25 | GPIO6 | GPIO6 | GPIO5 | GPIO5 | GPIO3 | GPIO4 |
-| Stop (red) | GPIO22 (D4) | GPIO22 | GPIO26 | GPIO7 | GPIO7 | GPIO8 | GPIO6 | GPIO4 | GPIO5 |
-| Extra button 1 | GPIO23 (D5) | GPIO23 | GPIO27 | GPIO10 | GPIO15 | GPIO9 | GPIO7 | GPIO5 | GPIO10 |
-| Extra button 2 | GPIO16 (D6) | GPIO19 | GPIO13 | GPIO1 ¹ | GPIO16 ² | GPIO10 | GPIO2 | GPIO6 | GPIO11 |
+| Function | XIAO C6 | C6 DevKitC-1 | ESP32 | ESP32-C3 | ESP32-S3 | ESP32-C5 | ESP32-C61 | ESP32-C2 |---|---|---|---|---|---|---|---|---|---|
+| Throttle pot wiper (ADC1) | GPIO0 (D0) | GPIO0 | GPIO34 | GPIO3 | GPIO8 | GPIO6 | GPIO1 | GPIO0 |
+| Horn (yellow) | GPIO1 (D1) | GPIO1 | GPIO32 | GPIO4 | GPIO4 | GPIO3 | GPIO3 | GPIO1 |
+| Light (white) | GPIO2 (D2) | GPIO2 | GPIO33 | GPIO5 | GPIO5 | GPIO4 | GPIO4 | GPIO2 |
+| Water (blue) | GPIO21 (D3) | GPIO21 | GPIO25 | GPIO6 | GPIO6 | GPIO5 | GPIO5 | GPIO3 |
+| Stop (red) | GPIO22 (D4) | GPIO22 | GPIO26 | GPIO7 | GPIO7 | GPIO8 | GPIO6 | GPIO4 |
+| Extra button 1 | GPIO23 (D5) | GPIO23 | GPIO27 | GPIO10 | GPIO15 | GPIO9 | GPIO7 | GPIO5 |
+| Extra button 2 | GPIO16 (D6) | GPIO19 | GPIO13 | GPIO1 ¹ | GPIO16 ² | GPIO10 | GPIO2 | GPIO6 |
 
 ¹ XIAO ESP32C3: GPIO1 is not broken out – use GPIO21 (D6). The XIAO C3 also needs its external U.FL antenna.
 ² XIAO ESP32S3: GPIO15/16 are not broken out – use GPIO1 (D0) and GPIO2 (D1) for the two extra buttons.
@@ -58,7 +57,7 @@ The ESPHome ADC uses 12 dB attenuation. How far it measures depends on the chip:
 | ESP32-S3 | ~0 – 3.1 V | 1 kΩ | ~3.0 V | 2.95 |
 | ESP32 (classic) | ~0.15 – 2.45 V | 3.9 kΩ | ~2.37 V | 2.30 |
 | ESP32-C3, ESP32-C2 | ~0 – 2.5 V | 3.9 kΩ | ~2.37 V | 2.30 |
-| ESP32-C5, -C61, -H2 | not verified | 1 kΩ (precaution) | ~3.0 V | 2.95 |
+| ESP32-C5, -C61 | not verified | 1 kΩ (precaution) | ~3.0 V | 2.95 |
 
 ```
 3V3 ──[ Rv ]── pot outer leg
