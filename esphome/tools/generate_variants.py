@@ -90,12 +90,13 @@ V = [
 #   Compare with the pinout of YOUR board. ADC only on GPIO1, 3, 4, 5. The series resistor is a precaution.
 # Do not use: 8, 9 (strapping pins), 12/13 (USB), 14-17 and 19-21 (flash)."""),
  dict(file="esp32c2", title="ESP32-C2 (ESP8684) - ESP8684-DevKitM-1 and other ESP32-C2 boards",
-      variant="esp32c2", board="esp32-c2-devkitm-1", flash="2MB", experimental=True,
+      variant="esp32c2", board="esp32-c2-devkitm-1", flash="4MB", experimental=True,
       pins=dict(pot=0, horn=1, light=2, water=3, stop=4, x1=5, x2=6),
       rv="3.9 kOhm", umax="2.37", rng="approx. 0 - 2.5 V (like the C3)", tmin="0.10", tmax="2.30",
       notes="""# EXPERIMENTAL / NOT RECOMMENDED: the C2 has only 272 KB RAM. Wi-Fi + Bluetooth + Home Assistant API is very tight;
-#   the config compiles, but run-time stability is not tested. No OTA headroom on 2 MB flash variants -> check the
-#   flash size of your module (ESP8684H2 = 2 MB, ESP8684H4 = 4 MB) and set flash_size accordingly.
+#   the config compiles, but run-time stability is not tested.
+# Needs a module with 4 MB flash (e.g. ESP8684H4 / ESP8684-MINI-1 with 4 MB): the firmware is ~1.2 MB and does NOT
+#   fit into the two OTA partitions of a 2 MB module (ESP8684H2).
 # Do not use: 8, 9 (strapping pins), 11-17 (flash), 19/20 (UART0 RX/TX, USB-UART bridge on most boards)."""),
 ]
 

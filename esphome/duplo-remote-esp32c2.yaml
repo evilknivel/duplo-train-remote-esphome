@@ -27,8 +27,9 @@
 #   Then calibrate throttle_min / throttle_max with the "Throttle voltage" sensor (lever at both end stops).
 #
 # EXPERIMENTAL / NOT RECOMMENDED: the C2 has only 272 KB RAM. Wi-Fi + Bluetooth + Home Assistant API is very tight;
-#   the config compiles, but run-time stability is not tested. No OTA headroom on 2 MB flash variants -> check the
-#   flash size of your module (ESP8684H2 = 2 MB, ESP8684H4 = 4 MB) and set flash_size accordingly.
+#   the config compiles, but run-time stability is not tested.
+# Needs a module with 4 MB flash (e.g. ESP8684H4 / ESP8684-MINI-1 with 4 MB): the firmware is ~1.2 MB and does NOT
+#   fit into the two OTA partitions of a 2 MB module (ESP8684H2).
 # Do not use: 8, 9 (strapping pins), 11-17 (flash), 19/20 (UART0 RX/TX, USB-UART bridge on most boards).
 #
 # First start: leave train_mac as is, flash, open the logs and switch the train on.
@@ -51,7 +52,7 @@ esphome:
 esp32:
   board: esp32-c2-devkitm-1
   variant: esp32c2
-  flash_size: 2MB
+  flash_size: 4MB
   framework:
     type: esp-idf
 

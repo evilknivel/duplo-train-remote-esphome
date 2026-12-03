@@ -14,7 +14,7 @@ in [`esphome/`](../esphome). All of them have the same functions, entities and n
 | ESP32-S3 | [`duplo-remote-esp32s3.yaml`](../esphome/duplo-remote-esp32s3.yaml) | ESP32-S3-DevKitC-1 and clones, XIAO ESP32S3 | ✅ | **1 kΩ** | config valid, not tested on hardware |
 | ESP32-C5 | [`duplo-remote-esp32c5.yaml`](../esphome/duplo-remote-esp32c5.yaml) | ESP32-C5-DevKitC-1 (dual-band Wi-Fi 6) | ✅ | 1 kΩ (precaution) | config valid, not tested on hardware |
 | ESP32-C61 | [`duplo-remote-esp32c61.yaml`](../esphome/duplo-remote-esp32c61.yaml) | ESP32-C61-DevKitC-1 | ✅ | 1 kΩ (precaution) | config valid, not tested on hardware |
-| ESP32-C2 | [`duplo-remote-esp32c2.yaml`](../esphome/duplo-remote-esp32c2.yaml) | ESP8684-DevKitM-1 | ✅ (very little RAM) | **3.9 kΩ** | config valid, not tested on hardware |
+| ESP32-C2 | [`duplo-remote-esp32c2.yaml`](../esphome/duplo-remote-esp32c2.yaml) | ESP8684-DevKitM-1 – **4 MB flash only** (firmware ~1.2 MB does not fit a 2 MB module) | ✅ (very little RAM) | **3.9 kΩ** | config valid, not tested on hardware |
 
 **Not supported:** ESP32-S2 and ESP8266 (no Bluetooth), ESP32-P4 (no radio at all), ESP32-H2 / -H4 (Bluetooth
 but no Wi-Fi – the train would work, but without Home Assistant half of the functions are missing).
