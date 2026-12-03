@@ -8,13 +8,13 @@ in [`esphome/`](../esphome). All of them have the same functions, entities and n
 | Chip | Config | Typical boards | Wi-Fi / Home Assistant | Throttle resistor Rv | Status |
 |---|---|---|---|---|---|
 | ESP32-C6 | [`duplo-remote.yaml`](../esphome/duplo-remote.yaml) | Seeed XIAO ESP32C6 | ✅ | none | ✅ built and in use |
-| ESP32-C6 | [`duplo-remote-devkitc6.yaml`](../esphome/duplo-remote-devkitc6.yaml) | ESP32-C6-DevKitC-1 and clones (2× USB-C) | ✅ | none | config valid, not tested on hardware |
-| ESP32 (classic) | [`duplo-remote-esp32.yaml`](../esphome/duplo-remote-esp32.yaml) | NodeMCU-32S, ESP32 DevKit V1 (30/38 pins), WROOM-32 boards | ✅ | **3.9 kΩ** | config valid, not tested on hardware |
-| ESP32-C3 | [`duplo-remote-esp32c3.yaml`](../esphome/duplo-remote-esp32c3.yaml) | C3 Super Mini, ESP32-C3-DevKitM-1, XIAO ESP32C3 | ✅ | **3.9 kΩ** | config valid, not tested on hardware |
-| ESP32-S3 | [`duplo-remote-esp32s3.yaml`](../esphome/duplo-remote-esp32s3.yaml) | ESP32-S3-DevKitC-1 and clones, XIAO ESP32S3 | ✅ | **1 kΩ** | config valid, not tested on hardware |
-| ESP32-C5 | [`duplo-remote-esp32c5.yaml`](../esphome/duplo-remote-esp32c5.yaml) | ESP32-C5-DevKitC-1 (dual-band Wi-Fi 6) | ✅ | 1 kΩ (precaution) | config valid, not tested on hardware |
-| ESP32-C61 | [`duplo-remote-esp32c61.yaml`](../esphome/duplo-remote-esp32c61.yaml) | ESP32-C61-DevKitC-1 | ✅ | 1 kΩ (precaution) | config valid, not tested on hardware |
-| ESP32-C2 | [`duplo-remote-esp32c2.yaml`](../esphome/duplo-remote-esp32c2.yaml) | ESP8684-DevKitM-1 – **4 MB flash only** (firmware ~1.2 MB does not fit a 2 MB module) | ✅ (very little RAM) | **3.9 kΩ** | config valid, not tested on hardware |
+| ESP32-C6 | [`duplo-remote-devkitc6.yaml`](../esphome/duplo-remote-devkitc6.yaml) | ESP32-C6-DevKitC-1 and clones (2× USB-C) | ✅ | none | compiles (RAM 41 %, flash 79 %), not tested on hardware |
+| ESP32 (classic) | [`duplo-remote-esp32.yaml`](../esphome/duplo-remote-esp32.yaml) | NodeMCU-32S, ESP32 DevKit V1 (30/38 pins), WROOM-32 boards | ✅ | **3.9 kΩ** | compiles (RAM 55 %, flash 62 %), not tested on hardware |
+| ESP32-C3 | [`duplo-remote-esp32c3.yaml`](../esphome/duplo-remote-esp32c3.yaml) | C3 Super Mini, ESP32-C3-DevKitM-1, XIAO ESP32C3 | ✅ | **3.9 kΩ** | compiles (RAM 43 %, flash 67 %), not tested on hardware |
+| ESP32-S3 | [`duplo-remote-esp32s3.yaml`](../esphome/duplo-remote-esp32s3.yaml) | ESP32-S3-DevKitC-1 and clones, XIAO ESP32S3 | ✅ | **1 kΩ** | compiles (RAM 40 %, flash 61 %), not tested on hardware |
+| ESP32-C5 | [`duplo-remote-esp32c5.yaml`](../esphome/duplo-remote-esp32c5.yaml) | ESP32-C5-DevKitC-1 (dual-band Wi-Fi 6) | ✅ | 1 kΩ (precaution) | experimental: compiles (flash 81 %), pins not checked on a real board |
+| ESP32-C61 | [`duplo-remote-esp32c61.yaml`](../esphome/duplo-remote-esp32c61.yaml) | ESP32-C61-DevKitC-1 | ✅ | 1 kΩ (precaution) | experimental: compiles (RAM 63 %, flash 79 %), pins not checked on a real board |
+| ESP32-C2 | [`duplo-remote-esp32c2.yaml`](../esphome/duplo-remote-esp32c2.yaml) | ESP8684-DevKitM-1 – **4 MB flash only** (firmware ~1.2 MB does not fit a 2 MB module) | ✅ (very little RAM) | **3.9 kΩ** | not recommended: compiles, but static RAM 72 % (~54 KB left for Wi-Fi + BLE at run time) |
 
 **Not supported:** ESP32-S2 and ESP8266 (no Bluetooth), ESP32-P4 (no radio at all), ESP32-H2 / -H4 (Bluetooth
 but no Wi-Fi – the train would work, but without Home Assistant half of the functions are missing).
@@ -26,6 +26,8 @@ A classic ESP32 or an ESP32-C3 is fine as well, e.g. if you already have one; ju
 have a printed holder. The body has plenty of free space at the back right (approx. 35 × 55 mm floor area, ~19 mm
 height under the button holder) – other boards up to that size fit there with double-sided foam tape or hot glue;
 the USB cable then has to be led through a hole you drill yourself.
+
+Compile results: ESPHome 2026.11.1, ESP-IDF 5.5.6, the RAM figure is static RAM use at build time.
 
 ## Pin assignment
 
