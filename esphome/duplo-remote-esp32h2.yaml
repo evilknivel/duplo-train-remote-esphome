@@ -1,0 +1,311 @@
+# ESPHome remote control for the LEGO(R) DUPLO(R) train (Powered Up / "Train Base" hub)
+# Hardware: ESP32-H2 - ESP32-H2-DevKitM-1 and other ESP32-H2 boards  *** NO WI-FI ***
+#           6 tactile switches (12x12 mm), 10k potentiometer (throttle lever)
+# Variant of duplo-remote.yaml (XIAO ESP32-C6): same functions, only chip, pins (and the throttle resistor) differ.
+# Overview of all variants: docs/boards.md
+#
+# Wiring (every switch between its GPIO and GND, internal pull-ups are used):
+#   GPIO1   -> potentiometer wiper (ADC1)
+#   GPIO2   -> button horn   (yellow)
+#   GPIO3   -> button light  (white)
+#   GPIO4   -> button water  (blue)
+#   GPIO5   -> button stop   (red)
+#   GPIO10  -> extra button 1 (Home Assistant only)
+#   GPIO11  -> extra button 2 (Home Assistant only)
+#   3V3 / GND        -> potentiometer outer legs (NEVER 5 V on the pot!)
+#
+# Throttle potentiometer (10 kOhm) - SERIES RESISTOR RECOMMENDED (precaution):
+#   The usable ADC range of this chip at 12 dB is not verified for the H2 (Espressif: up to approx. 3 V). A small resistor Rv between 3V3 and the pot keeps
+#   the voltage below the end of the range (costs only ~10 % resolution):
+#
+#   3V3 ---[ Rv = 1 kOhm ]--- pot outer leg
+#   GPIO (see above) ------- pot wiper (middle leg)
+#   GND -------------------- pot other outer leg
+#
+#   U_max = 3.3 V * 10k / (10k + Rv) = approx. 3.0 V. Other pot values: Rv = R_pot * 0.1 (next E12 value).
+#   Then calibrate throttle_min / throttle_max with the "Throttle voltage" sensor (lever at both end stops).
+#
+# The ESP32-H2 has Bluetooth LE but NO Wi-Fi: the remote controls the train stand-alone, there is NO Home Assistant
+#   connection and no OTA - updates only via USB. The extra buttons have no function (kept for the wiring).
+# Do not use: 8, 9, 25 (strapping pins), 26/27 (USB), 6, 7, 15-21 (flash on some H2 variants), 8 (RGB LED on DevKitM-1).
+#
+# First start: leave train_mac as is, flash, open the logs and switch the train on.
+# The log prints ">>> LEGO hub found ... MAC xx:xx:..." - put that MAC below and flash again.
+# Then read "Throttle voltage" at both end stops of the lever and set throttle_min / throttle_max.
+
+substitutions:
+  name: duplo-remote
+  friendly_name: Duplo Remote
+  train_mac: "AA:BB:CC:DD:EE:FF"   # MAC of your train hub (see log, step above)
+  throttle_min: "0.10"             # voltage with the lever fully back (reverse)
+  throttle_max: "2.95"             # voltage with the lever fully forward
+  deadzone: "12"                   # +-% around the centre = stop
+  min_speed: "30"                  # the train does not move below ~30 %
+
+esphome:
+  name: ${name}
+  friendly_name: ${friendly_name}
+
+esp32:
+  board: esp32-h2-devkitm-1
+  variant: esp32h2
+  flash_size: 4MB
+  framework:
+    type: esp-idf
+
+logger:
+
+# No api, ota and Wi-Fi blocks here: the ESP32-H2 has no Wi-Fi.
+
+# ---------------- Bluetooth ----------------
+esp32_ble_tracker:
+  scan_parameters:
+    active: true            # device names are only sent on active scans
+  on_ble_advertise:
+    - then:
+        - lambda: |-
+            // LEGO hubs advertise manufacturer data with the LEGO company id 0x0397
+            bool lego = false;
+            for (auto &md : x.get_manufacturer_datas())
+              if (md.uuid == esp32_ble_tracker::ESPBTUUID::from_uint16(0x0397)) lego = true;
+            if (lego || x.get_name().find("Train") != std::string::npos)
+              ESP_LOGI("duplo", ">>> LEGO hub found: name '%s'  MAC %s  RSSI %d dBm",
+                       x.get_name().c_str(), x.address_str().c_str(), x.get_rssi());
+
+ble_client:
+  - mac_address: ${train_mac}
+    id: duplo
+    on_connect:
+      then:
+        - binary_sensor.template.publish: { id: train_connected, state: ON }
+        - delay: 1s
+        - script.execute: prepare_hub
+        - delay: 200ms
+        - script.execute: { id: send_light, color: 0x0A }   # white = "connected"
+    on_disconnect:
+      then:
+        - binary_sensor.template.publish: { id: train_connected, state: OFF }
+        - lambda: |-
+            id(light_select).publish_state("Off");
+            id(train_speed).publish_state(0);
+            id(last_speed) = 0;
+
+globals:
+  - id: last_speed
+    type: int
+    initial_value: '0'
+  - id: stop_latch          # after STOP the lever has to pass the centre before driving again
+    type: bool
+    initial_value: 'false'
+  - id: light_idx
+    type: int
+    initial_value: '0'
+
+script:
+  # set port 0x01 (speaker) to mode 1 - required for sounds
+  - id: prepare_hub
+    then:
+      - ble_client.ble_write:
+          id: duplo
+          service_uuid: 00001623-1212-efde-1623-785feabcd123
+          characteristic_uuid: 00001624-1212-efde-1623-785feabcd123
+          value: [0x0A, 0x00, 0x41, 0x01, 0x01, 0x01, 0x00, 0x00, 0x00, 0x01]
+
+  - id: send_speed
+    mode: queued
+    parameters:
+      speed: int            # -100 .. 100
+    then:
+      - lambda: 'id(train_speed).publish_state(std::max(-100, std::min(100, speed)));'
+      - ble_client.ble_write:
+          id: duplo
+          service_uuid: 00001623-1212-efde-1623-785feabcd123
+          characteristic_uuid: 00001624-1212-efde-1623-785feabcd123
+          value: !lambda |-
+            int8_t s = (int8_t) std::max(-100, std::min(100, speed));
+            return std::vector<uint8_t>{0x08, 0x00, 0x81, 0x00, 0x01, 0x51, 0x00, (uint8_t) s};
+
+  - id: send_sound
+    mode: queued
+    parameters:
+      sound: int            # 3 brake, 5 departure, 7 water refill, 9 horn, 10 steam
+    then:
+      - script.execute: prepare_hub
+      - delay: 50ms
+      - ble_client.ble_write:
+          id: duplo
+          service_uuid: 00001623-1212-efde-1623-785feabcd123
+          characteristic_uuid: 00001624-1212-efde-1623-785feabcd123
+          value: !lambda |-
+            return std::vector<uint8_t>{0x08, 0x00, 0x81, 0x01, 0x11, 0x51, 0x01, (uint8_t) sound};
+
+  - id: send_light
+    mode: queued
+    parameters:
+      color: int            # 0 off, 1 pink, 2 purple, 3 blue, 5 cyan, 6 green, 7 yellow, 8 orange, 9 red, 10 white
+    then:
+      - lambda: |-
+          // report the current train colour to Home Assistant (also when changed with the button)
+          static const std::map<int, std::string> names = {
+            {0,"Off"},{1,"Pink"},{2,"Purple"},{3,"Blue"},{5,"Cyan"},{6,"Green"},
+            {7,"Yellow"},{8,"Orange"},{9,"Red"},{10,"White"}};
+          auto it = names.find(color);
+          if (it != names.end())
+            id(light_select).publish_state(it->second);
+      - ble_client.ble_write:
+          id: duplo
+          service_uuid: 00001623-1212-efde-1623-785feabcd123
+          characteristic_uuid: 00001624-1212-efde-1623-785feabcd123
+          value: !lambda |-
+            return std::vector<uint8_t>{0x08, 0x00, 0x81, 0x11, 0x11, 0x51, 0x00, (uint8_t) color};
+
+  - id: do_stop
+    then:
+      - lambda: |-
+          id(stop_latch) = true;
+          id(last_speed) = 0;
+      - script.execute: { id: send_speed, speed: 0 }
+      - delay: 100ms
+      - script.execute: { id: send_sound, sound: 3 }
+
+  - id: cycle_light
+    then:
+      - lambda: |-
+          static const int colors[] = {10, 9, 6, 3, 7, 1, 0};   // white, red, green, blue, yellow, pink, off
+          id(light_idx) = (id(light_idx) + 1) % 7;
+          id(send_light)->execute(colors[id(light_idx)]);
+
+# ---------------- Controls ----------------
+binary_sensor:
+  - platform: template
+    id: train_connected
+    name: "Train connected"
+    device_class: connectivity
+
+  - platform: gpio
+    name: "Button horn"
+    pin: { number: GPIO2, mode: { input: true, pullup: true }, inverted: true }
+    filters: [delayed_on: 20ms]
+    on_press:
+      - script.execute: { id: send_sound, sound: 9 }
+
+  - platform: gpio
+    name: "Button light"
+    pin: { number: GPIO3, mode: { input: true, pullup: true }, inverted: true }
+    filters: [delayed_on: 20ms]
+    on_press:
+      - script.execute: cycle_light
+
+  - platform: gpio
+    name: "Button water"
+    pin: { number: GPIO4, mode: { input: true, pullup: true }, inverted: true }
+    filters: [delayed_on: 20ms]
+    on_press:
+      - script.execute: { id: send_sound, sound: 7 }   # water refill
+
+  - platform: gpio
+    name: "Button stop"
+    pin: { number: GPIO5, mode: { input: true, pullup: true }, inverted: true }
+    filters: [delayed_on: 20ms]
+    on_press:
+      - script.execute: do_stop
+
+  # extra buttons: no train function, used by Home Assistant automations
+  - platform: gpio
+    name: "Extra button 1"
+    pin: { number: GPIO10, mode: { input: true, pullup: true }, inverted: true }
+    filters: [delayed_on: 20ms]
+
+  - platform: gpio
+    name: "Extra button 2"
+    pin: { number: GPIO11, mode: { input: true, pullup: true }, inverted: true }
+    filters: [delayed_on: 20ms]
+
+sensor:
+  - platform: template
+    id: train_speed
+    name: "Train speed"
+    unit_of_measurement: "%"
+    accuracy_decimals: 0
+    update_interval: never
+
+  - platform: adc
+    id: throttle_v
+    name: "Throttle voltage"
+    pin: GPIO1
+    attenuation: 12db
+    update_interval: 50ms
+    entity_category: diagnostic
+    filters:
+      - sliding_window_moving_average: { window_size: 4, send_every: 2 }
+      - delta: 0.02
+    on_value:
+      then:
+        - lambda: |-
+            float p = (x - ${throttle_min}) / (${throttle_max} - ${throttle_min});   // 0..1
+            p = std::max(0.0f, std::min(1.0f, p));
+            float pct = (p - 0.5f) * 200.0f;                                         // -100..100
+            int speed = 0;
+            if (fabsf(pct) > ${deadzone}) {
+              float mag = (fabsf(pct) - ${deadzone}) / (100.0f - ${deadzone});
+              speed = (int) roundf(${min_speed} + mag * (100 - ${min_speed}));
+              if (pct < 0) speed = -speed;
+            }
+            if (speed == 0) id(stop_latch) = false;   // lever in the centre -> stop released
+            if (id(stop_latch)) return;
+            if (abs(speed - id(last_speed)) >= 5 || (speed == 0 && id(last_speed) != 0)) {
+              id(last_speed) = speed;
+              id(send_speed)->execute(speed);
+            }
+
+# ---------------- Template entities (no Home Assistant on the H2, kept for identical behaviour) ----------------
+button:
+  - platform: template
+    name: "Horn"
+    on_press: [script.execute: { id: send_sound, sound: 9 }]
+  - platform: template
+    name: "Steam"
+    on_press: [script.execute: { id: send_sound, sound: 10 }]
+  - platform: template
+    name: "Water refill"
+    on_press: [script.execute: { id: send_sound, sound: 7 }]
+  - platform: template
+    name: "Departure"
+    on_press: [script.execute: { id: send_sound, sound: 5 }]
+  - platform: template
+    name: "Stop"
+    on_press: [script.execute: do_stop]
+
+number:
+  - platform: template
+    name: "Speed"
+    min_value: -100
+    max_value: 100
+    step: 10
+    optimistic: true
+    initial_value: 0
+    mode: slider
+    set_action:
+      - lambda: |-
+          id(last_speed) = (int) x;
+          id(send_speed)->execute((int) x);
+
+select:
+  - platform: template
+    id: light_select
+    name: "Light"
+    optimistic: true
+    options: ["Off", "White", "Red", "Green", "Blue", "Yellow", "Orange", "Pink", "Purple", "Cyan"]
+    initial_option: "Off"
+    set_action:
+      - lambda: |-
+          static const std::map<std::string, int> m = {
+            {"Off",0},{"Pink",1},{"Purple",2},{"Blue",3},{"Cyan",5},{"Green",6},
+            {"Yellow",7},{"Orange",8},{"Red",9},{"White",10}};
+          id(send_light)->execute(m.at(x));
+
+switch:
+  - platform: ble_client
+    ble_client_id: duplo
+    name: "Bluetooth connection"
+    restore_mode: ALWAYS_ON   # default would be OFF -> the train would never connect

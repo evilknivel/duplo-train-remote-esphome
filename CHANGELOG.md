@@ -1,6 +1,10 @@
 # Changelog
 
 ## Unreleased (printed parts not yet verified)
+- **ESPHome configs for every ESP32 chip with Bluetooth LE:** classic ESP32 (NodeMCU-32S / DevKit V1), ESP32-C3,
+  -S3, -C5, -C61, -C2 and -H2 (stand-alone, no Wi-Fi). Same functions and entity names; pins, pins to avoid and the
+  throttle series resistor (3.9 kΩ for ESP32/C3/C2, 1 kΩ for S3/C5/C61/H2) documented in each YAML and in
+  `docs/boards.md`. Generated from `duplo-remote-devkitc6.yaml` by `esphome/tools/generate_variants.py`.
 - **Heat-set insert holes Ø 3.9 → Ø 4.0 mm** (body, button holder, throttle holder) to match the recommended hole of
   standard M3 × 5.7 inserts (CNC Kitchen: Ø 4.0, ≥ 6.7 mm deep, ≥ 1.6 mm wall). Checked: depth ≥ 6.9 mm, wall ≥ 1.87 mm.
 - **Alternative board: ESP32-C6 DevKitC-1 style** (e.g. MUSE LAB, 2× USB-C, CH343). New body variant

@@ -1,5 +1,7 @@
 # Wiring
 
+> Other ESP32 chips (classic ESP32, C3, S3, C5, C61, C2, H2): pin tables and throttle resistor in [boards.md](boards.md).
+
 Top view of the XIAO ESP32-C6 (USB-C at the top). All buttons are wired between their pin and GND –
 the internal pull-ups are used, no resistors needed.
 

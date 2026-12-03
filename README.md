@@ -50,7 +50,7 @@ went wrong, and those changes have **not been printed yet**. Feedback / makes we
 
 | Folder | Content |
 |---|---|
-| [`esphome/`](esphome/) | ESPHome configuration for the remote (XIAO ESP32-C6; variant for an ESP32-C6 DevKitC-1 style board) |
+| [`esphome/`](esphome/) | ESPHome configuration for the remote (XIAO ESP32-C6, plus one config per other ESP32 chip – see [docs/boards.md](docs/boards.md)) |
 | [`homeassistant/`](homeassistant/) | Home Assistant package (helper, script, automations) |
 | [`stl/`](stl/) | Ready-to-print modified parts (see licence note) |
 | [`cad/`](cad/) | Python scripts that generate the modified parts from the original STL files |
@@ -78,9 +78,24 @@ Use `stl/body/body_devkitc6.stl` (same outside and mounting points, holder for t
 [docs/wiring.md](docs/wiring.md#variant-esp32-c6-devkitc-1-style-board). ⚠️ Not printed yet, and the holder
 dimensions come from the seller's drawing – check your board first ([details](docs/printing-and-assembly.md#variant-esp32-c6-devkitc-1-style-board)).
 
-Other ESP32 chips with Bluetooth LE + Wi-Fi (ESP32, -C3, -S3) work in principle as well, but need their own pin
-mapping. The ESP32-C3 ADC only measures up to ~2.5 V, so the throttle would saturate before full forward.
-ESP32-S2 and ESP8266 have no Bluetooth.
+### Other ESP32 chips
+
+Every ESP32 with Bluetooth LE works. There is a ready-made ESPHome config for each chip family – same functions and
+entity names, only the pins differ:
+
+| Chip | Config | Throttle resistor (3V3 → pot) |
+|---|---|---|
+| ESP32 (classic: NodeMCU-32S, DevKit V1) | [`duplo-remote-esp32.yaml`](esphome/duplo-remote-esp32.yaml) | 3.9 kΩ |
+| ESP32-C3 (Super Mini, DevKitM-1, XIAO C3) | [`duplo-remote-esp32c3.yaml`](esphome/duplo-remote-esp32c3.yaml) | 3.9 kΩ |
+| ESP32-S3 (DevKitC-1, XIAO S3) | [`duplo-remote-esp32s3.yaml`](esphome/duplo-remote-esp32s3.yaml) | 1 kΩ |
+| ESP32-C5 / ESP32-C61 (experimental) | [`-esp32c5.yaml`](esphome/duplo-remote-esp32c5.yaml) / [`-esp32c61.yaml`](esphome/duplo-remote-esp32c61.yaml) | 1 kΩ |
+| ESP32-C2 (not recommended, little RAM) | [`duplo-remote-esp32c2.yaml`](esphome/duplo-remote-esp32c2.yaml) | 3.9 kΩ |
+| ESP32-H2 (**no Wi-Fi** – no Home Assistant) | [`duplo-remote-esp32h2.yaml`](esphome/duplo-remote-esp32h2.yaml) | 1 kΩ |
+
+The resistor is needed because these ADCs measure less than 3.3 V – without it the lever reaches "full" too early.
+Pin tables, resistor values and details: **[docs/boards.md](docs/boards.md)**. Each YAML also lists its pins and
+the pins to avoid in its header. Only the two ESP32-C6 boards have a printed holder in the body.
+ESP32-S2 and ESP8266 have no Bluetooth and cannot be used.
 
 ## Quick start
 

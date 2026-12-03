@@ -37,6 +37,25 @@ Statt des XIAO geht auch ein größeres ESP32-C6-Entwicklungsboard mit 2× USB-C
 ⚠️ Ungedruckt, Maße aus der Händler-Maßzeichnung – vorher nachmessen
 ([Details](docs/printing-and-assembly.md#variant-esp32-c6-devkitc-1-style-board)).
 
+## Andere ESP32-Chips
+
+Jeder ESP32 mit Bluetooth LE funktioniert. Für jede Chip-Familie gibt es eine fertige ESPHome-Konfiguration mit
+denselben Funktionen und Entitätsnamen – nur die Pins unterscheiden sich:
+
+| Chip | Konfiguration | Vorwiderstand Poti (3V3 → Poti) |
+|---|---|---|
+| ESP32 (klassisch: NodeMCU-32S, DevKit V1) | [`duplo-remote-esp32.yaml`](esphome/duplo-remote-esp32.yaml) | 3,9 kΩ |
+| ESP32-C3 (Super Mini, DevKitM-1, XIAO C3) | [`duplo-remote-esp32c3.yaml`](esphome/duplo-remote-esp32c3.yaml) | 3,9 kΩ |
+| ESP32-S3 (DevKitC-1, XIAO S3) | [`duplo-remote-esp32s3.yaml`](esphome/duplo-remote-esp32s3.yaml) | 1 kΩ |
+| ESP32-C5 / ESP32-C61 (experimentell) | [`-esp32c5.yaml`](esphome/duplo-remote-esp32c5.yaml) / [`-esp32c61.yaml`](esphome/duplo-remote-esp32c61.yaml) | 1 kΩ |
+| ESP32-C2 (nicht empfohlen, wenig RAM) | [`duplo-remote-esp32c2.yaml`](esphome/duplo-remote-esp32c2.yaml) | 3,9 kΩ |
+| ESP32-H2 (**kein WLAN** – kein Home Assistant) | [`duplo-remote-esp32h2.yaml`](esphome/duplo-remote-esp32h2.yaml) | 1 kΩ |
+
+Der Vorwiderstand ist nötig, weil diese ADCs weniger als 3,3 V messen – ohne ihn erreicht der Hebel zu früh „Vollgas“.
+Pinbelegung, Widerstandswerte und Details: **[docs/boards.md](docs/boards.md)** (englisch). Jede YAML enthält ihre
+Pinbelegung und die zu meidenden Pins zusätzlich als Kommentar. Eine gedruckte Halterung gibt es nur für die beiden
+ESP32-C6-Boards. ESP32-S2 und ESP8266 haben kein Bluetooth und gehen nicht.
+
 ## Kurzanleitung
 
 1. Teile aus [`stl/`](stl/) drucken ([Druck & Montage](docs/printing-and-assembly.md)).
